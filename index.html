@@ -193,6 +193,12 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:34px 4px 14px}
 .hideans .qa .a{display:none}.hideans .qa{cursor:pointer}.hideans .qa.open .a{display:block}
 .hideans .qa:not(.open)::after{content:"Toucher pour voir la réponse";display:block;font-size:13px;color:var(--acc);margin-top:4px}
 .tbl{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 14px}
+.prose pre.code{background:light-dark(#f5f5f7,#1c1c1e);border-radius:14px;padding:14px 16px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;margin:8px 0 18px;box-shadow:inset 0 0 0 1px var(--hair);-webkit-overflow-scrolling:touch}
+.prose pre.code code{font:inherit}
+.prose .nb h1{font-size:24px;margin:8px 0 12px}.prose .nb h2{font-size:20px;margin:22px 0 8px}.prose .nb h3{font-size:17px}
+.prose .nb table{border-collapse:collapse;margin:8px 0}.prose .nb td,.prose .nb th{border:1px solid var(--hair);padding:4px 8px}
+.prose .nb code{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--fill);border-radius:5px;padding:1px 4px}
+.prose .nb pre.code code{background:none;padding:0}
 .tbl th,.tbl td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--hair);vertical-align:top}
 .tbl thead th{font-size:13px;color:var(--ink2);font-weight:600}.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tbl tr.cap td{color:var(--ink2);font-size:13.5px;border:0;padding-top:12px}
@@ -313,12 +319,20 @@ const ICON={
  building:'<path d="M3 21h18M5 21V5l7-2.5V21M12 21V8.5l7 2.5v10"/><path d="M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1"/>',
  mic:'<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/>',
  globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 4 6.2 4 9.5s-1.2 6.5-4 9.5c-2.8-3-4-6.2-4-9.5s1.2-6.5 4-9.5z"/>',
- sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/>'};
+ sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/>',
+ chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>',
+ chip2:'<path d="M3 12h4l2-6 3 12 3-9 2 3h4"/><path d="M3 20h18" opacity=".55"/>',
+ loop:'<rect x="2.5" y="9" width="6" height="6" rx="1.2"/><rect x="15.5" y="9" width="6" height="6" rx="1.2"/><path d="M8.5 12h7M18.5 15v4.5h-13V15M13 10l2.5 2-2.5 2"/>',
+ sigma:'<path d="M18 4H6l6.5 8L6 20h12"/>',
+ gauge:'<path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 13.5 16 8.5"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/><path d="M5.5 19.5h13"/>',
+ shield:'<path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10v-6z"/><path d="m8.8 12 2.2 2.2 4.4-4.6"/>',
+ leaf:'<path d="M20 4c-9 0-15 4.5-15 11 0 2.2.8 3.9 2 5 1-5 4.5-8.5 9-10-4 2.5-6.5 6-7.2 10.2C17 20 20 13 20 4z"/>',
+ sine:'<path d="M2 12h3l2.5-7 4 14 4-14 2.5 7h4"/>'};
 const svg=(n)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||''}</svg>`;
 const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 const SECS=[['cours','Cours'],['td','TD'],['tp','TP'],['partiels','Partiels'],['projets','Projets']];
 const SECN=Object.fromEntries(SECS);
-const TECH=new Set(['edp','pilotage','physique','traction','reseaux','sae']);
+const TECH=new Set(['edp','pilotage','electro','physique','traction','auto','maths','info','reseaux','cyber','maint','qe','sae','er']);
 const isAns=l=>/réponses/i.test(l);
 
 let DATA=null,SUB={},ITEM={},DOC={},IDX=null,idxLoading=null;
@@ -461,6 +475,7 @@ function renderDoc(d,el,pend){
   if(pend&&pend.page!=null){const f=wrap.querySelector(`.pg[data-n="${pend.page}"]`);if(f){f.classList.add('hit');setTimeout(()=>f.scrollIntoView({block:'start',behavior:'smooth'}),80)}}
  }else if(d.type==='html'){
   const w=document.createElement('div');w.className='prose'+(st.hide?' hideans':'');w.innerHTML=d.html;el.appendChild(w);
+  if(w.querySelector('.nb'))mathify(w);
   w.addEventListener('click',e=>{const q=e.target.closest('.qa');if(q&&w.classList.contains('hideans'))q.classList.toggle('open')});
   if(pend&&pend.q){const t=norm(pend.q.split(/\s+/)[0]||'');const hit=[...w.querySelectorAll('.qa,p,tr')].find(x=>norm(x.textContent).includes(t));if(hit){hit.style.outline='3px solid var(--acc)';hit.style.borderRadius='12px';setTimeout(()=>hit.scrollIntoView({block:'center',behavior:'smooth'}),80)}}
  }else if(d.type==='table'){
@@ -477,6 +492,13 @@ document.body.insertAdjacentHTML('beforeend','<div class="pc frost" id="pc" hidd
 $('#pct').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
 /* ---------- pages : chargées par paquets de 12 ---------- */
+let katexP=null;
+function loadKatex(){if(katexP)return katexP;const K='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+ const css=document.createElement('link');css.rel='stylesheet';css.href=K+'katex.min.css';document.head.appendChild(css);
+ const js=src=>new Promise((res,rej)=>{const t=document.createElement('script');t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t)});
+ return katexP=js(K+'katex.min.js').then(()=>js(K+'contrib/auto-render.min.js')).catch(e=>{katexP=null;throw e})}
+function mathify(w){loadKatex().then(()=>{for(const nb of w.querySelectorAll('.nb')){let m={};try{m=JSON.parse(nb.dataset.macros||'{}')}catch{}
+ renderMathInElement(nb,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:m,throwOnError:false,ignoredTags:['pre','code','script','style']})}}).catch(()=>{})}
 const packs=new Map(),urls=new Map();
 function pageSrc(d,i){const per=d.per||12,k=Math.floor(i/per),key=d.id+'/'+k,uk=d.id+'#'+i;
  if(urls.has(uk))return Promise.resolve(urls.get(uk));
